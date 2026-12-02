@@ -1,5 +1,15 @@
 # CleanAI — Public legal pages
 
+These pages are published at **https://nguyentuanvu2003.github.io/cleani-legal/**.
+
+- Privacy: https://nguyentuanvu2003.github.io/cleani-legal/privacy.html
+- Terms: https://nguyentuanvu2003.github.io/cleani-legal/terms.html
+- Support: https://nguyentuanvu2003.github.io/cleani-legal/support.html
+- Data deletion: https://nguyentuanvu2003.github.io/cleani-legal/data-deletion.html
+- Vietnamese privacy: https://nguyentuanvu2003.github.io/cleani-legal/vi/privacy.html
+
+Source repository: https://github.com/NguyenTuanVu2003/cleani-legal
+
 This folder contains the public Privacy Policy, Terms of Use, Support and Data Deletion pages for **CleanAI: Phone Storage Cleaner**.
 
 ## Pages
@@ -30,8 +40,8 @@ The site is static: no cookies, no analytics, no external fonts, no JavaScript.
    - Source: “Deploy from a branch”
    - Branch: `main` / root
 4. GitHub will publish:
-   - `https://nguyentuanvu2003.github.io/cleani-legal/`
-   - Privacy URL: `https://nguyentuanvu2003.github.io/cleani-legal/privacy.html`
+   - `https://<username>.github.io/cleani-legal/`
+   - Privacy URL: `https://<username>.github.io/cleani-legal/privacy.html`
 5. Optional: add a custom domain (`legal.your-domain.com`) in Pages settings and create the DNS record GitHub asks for.
 
 `.nojekyll` is included so GitHub Pages serves all files directly.
@@ -45,10 +55,10 @@ The site is static: no cookies, no analytics, no external fonts, no JavaScript.
 
 Use the final, stable HTTPS URL. Do not use localhost or a temporary tunnel.
 
-- Privacy policy: `https://nguyentuanvu2003.github.io/cleani-legal/privacy.html`
-- Terms: `https://nguyentuanvu2003.github.io/cleani-legal/terms.html`
-- Support: `https://nguyentuanvu2003.github.io/cleani-legal/support.html`
-- Data deletion: `https://nguyentuanvu2003.github.io/cleani-legal/data-deletion.html`
+- Privacy policy: `https://YOUR-DOMAIN/privacy.html`
+- Terms: `https://YOUR-DOMAIN/terms.html`
+- Support: `https://YOUR-DOMAIN/support.html`
+- Data deletion: `https://YOUR-DOMAIN/data-deletion.html`
 
 ## Play Console Data safety mapping (current build)
 
