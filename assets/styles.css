@@ -53,7 +53,8 @@ a:hover { color: #e4ff9e; }
 .skip:focus { left: 16px; }
 
 .shell {
-  width: min(940px, calc(100% - 40px));
+  width: calc(100% - 40px);
+  max-width: 940px;
   margin: 0 auto;
 }
 
@@ -356,7 +357,7 @@ details p { margin-top: 10px; color: #c2d2ca; }
 }
 
 @media (max-width: 660px) {
-  .shell { width: min(100% - 28px, 940px); }
+  .shell { width: calc(100% - 28px); }
   .site-header { padding-top: 18px; }
   .nav-links { width: 100%; gap: 2px; }
   .nav-links a { padding: 7px 8px; font-size: 12px; }
