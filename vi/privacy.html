@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Chính sách quyền riêng tư — CleanAI</title>
-  <meta name="description" content="Chính sách quyền riêng tư CleanAI: dọn ảnh/video offline, không tài khoản, không tải ảnh lên, không quảng cáo, không phân tích.">
+  <meta name="description" content="Chính sách quyền riêng tư CleanAI: dọn ảnh/video ưu tiên offline, không tài khoản, không tải ảnh lên, không quảng cáo, chẩn đoán tùy chọn do bạn kiểm soát.">
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../assets/styles.css">
 </head>
@@ -35,14 +35,17 @@
         CleanAI: Phone Storage Cleaner được thiết kế để xử lý ngay trên thiết bị.
         Chúng tôi không vận hành máy chủ chứa ảnh của bạn, không yêu cầu tài khoản và
         không thu thập, tải lên, bán hoặc chia sẻ ảnh, video, tên file hay thông tin cá nhân của bạn.
+        Chẩn đoán là tùy chọn và mặc định tắt; Mục 6 giải thích chính xác điều gì thay đổi
+        nếu bạn bật tính năng này.
       </p>
 
       <div class="hero-card">
         <p>
           <strong>Tóm tắt:</strong> ảnh và video không rời khỏi điện thoại.
-          Bản Android hiện tại không có quyền Internet, không có SDK quảng cáo,
-          không có SDK phân tích và không có sao lưu đám mây. Mọi thao tác dọn dẹp
-          chạy cục bộ và bạn xác nhận trước khi xóa.
+          Không quảng cáo, không tài khoản, không sao lưu đám mây. Chẩn đoán mặc định tắt;
+          nếu bật, ứng dụng gửi sự kiện sử dụng và log lỗi ẩn danh tới Firebase —
+          không bao giờ gửi ảnh, video hay tên file. Mọi thao tác dọn dẹp chạy cục bộ
+          và bạn xác nhận trước khi xóa.
         </p>
       </div>
 
@@ -61,7 +64,7 @@
         <li>họ tên, email, số điện thoại hoặc thông tin tài khoản (Ứng dụng không có tài khoản);</li>
         <li>ảnh, video, thumbnail, tên file, siêu dữ liệu EXIF hoặc nội dung file;</li>
         <li>vị trí, danh bạ, lịch, micro, camera hoặc dữ liệu sức khỏe;</li>
-        <li>mã quảng cáo, dấu vân tay thiết bị, sự kiện phân tích hoặc log crash;</li>
+        <li>mã quảng cáo hoặc dấu vân tay thiết bị; sự kiện phân tích và log crash là tùy chọn, mô tả tại Mục 6;</li>
         <li>thông tin thẻ thanh toán. Bản hiện tại chưa bật mua hàng.</li>
       </ul>
 
@@ -114,15 +117,42 @@
       <h2>5. Chia sẻ và bên thứ ba</h2>
       <p>
         Chúng tôi không bán, cho thuê hoặc chia sẻ ảnh/video/thông tin cá nhân.
-        Ứng dụng không có SDK quảng cáo, phân tích hay crash reporting của bên thứ ba.
+        Ứng dụng không có SDK quảng cáo. Nếu bạn bật Chẩn đoán, Google Firebase xử lý
+        dữ liệu sử dụng và log lỗi giới hạn thay mặt chúng tôi theo Mục 6.
       </p>
       <ul>
         <li><strong>Google Play</strong> phân phối ứng dụng và, nếu bật, xử lý giao dịch Pro theo điều khoản/chính sách của Google.</li>
+        <li><strong>Google Firebase</strong> (Analytics và Crashlytics) chỉ xử lý chẩn đoán sau khi bạn bật, theo điều khoản quyền riêng tư của Firebase.</li>
         <li><strong>Android / Google Photos / ứng dụng thư viện</strong> lưu bản nén và thùng rác; do bạn và Google/nhà sản xuất thiết bị kiểm soát.</li>
         <li><strong>Nhà cung cấp email</strong> xử lý thư bạn gửi tới địa chỉ hỗ trợ.</li>
       </ul>
 
-      <h2>6. Quyền ứng dụng yêu cầu</h2>
+      <h2>6. Chẩn đoán tùy chọn (Firebase)</h2>
+      <p>
+        Chẩn đoán <strong>mặc định tắt</strong>. Bạn có thể bật hoặc tắt bất cứ lúc nào trong
+        <strong>Hồ sơ → Dữ liệu chẩn đoán</strong>. Khi bật, CleanAI dùng Google Firebase
+        Analytics và Firebase Crashlytics để thu thập:
+      </p>
+      <ul>
+        <li>sự kiện sử dụng như bắt đầu/kết thúc quét, số nhóm ảnh trùng, mức nén và loại media, MB ước tính và thực tế tiết kiệm, màn hình đã xem, thay đổi ngôn ngữ và thao tác tính năng;</li>
+        <li>log crash và stack trace, phiên bản ứng dụng, model thiết bị, phiên bản hệ điều hành và Firebase installation ID được tạo ngẫu nhiên;</li>
+        <li>quốc gia hoặc khu vực gần đúng suy ra từ kết nối mạng.</li>
+      </ul>
+      <p>
+        Chúng tôi không gửi ảnh, video, thumbnail, tên file, metadata EXIF hay nội dung thư
+        viện của bạn. Tham số sự kiện chỉ gồm số lượng, dung lượng, thời lượng, loại media
+        và mức nén. Chúng tôi không dùng chẩn đoán cho quảng cáo, profiling hoặc huấn luyện AI.
+      </p>
+      <p>
+        Firebase do Google cung cấp. Dữ liệu chẩn đoán được truyền qua HTTPS tới máy chủ
+        Google và xử lý theo
+        <a href="https://firebase.google.com/support/privacy" rel="noopener">điều khoản quyền riêng tư Firebase của Google</a>.
+        Sự kiện Analytics được lưu 2 tháng và báo cáo crash 90 ngày. Tắt chẩn đoán sẽ dừng
+        thu thập ngay. Để yêu cầu xóa dữ liệu chẩn đoán đã thu thập, gửi email theo Mục 15;
+        ứng dụng vẫn hoạt động đầy đủ khi tắt chẩn đoán.
+      </p>
+
+      <h2>7. Quyền ứng dụng yêu cầu</h2>
       <table>
         <thead><tr><th>Quyền</th><th>Mục đích</th></tr></thead>
         <tbody>
@@ -132,17 +162,20 @@
           <tr><td><code>READ_EXTERNAL_STORAGE</code></td><td>Đọc media trên Android 12 trở xuống.</td></tr>
           <tr><td><code>WRITE_EXTERNAL_STORAGE</code></td><td>Lưu bản nén trên Android 8–9.</td></tr>
           <tr><td><code>com.android.vending.BILLING</code></td><td>Cho Pro trong tương lai; hiện chưa bật.</td></tr>
+          <tr><td><code>INTERNET</code></td><td>Gửi chẩn đoán tùy chọn tới Firebase khi bạn bật; không dùng để tải media.</td></tr>
         </tbody>
       </table>
       <p>
-        Bản hiện tại không yêu cầu quyền Internet. Bạn có thể thu hồi quyền media trong
-        Cài đặt Android bất cứ lúc nào. Nếu thu hồi, tính năng quét/dọn sẽ không hoạt động.
+        Ứng dụng chỉ yêu cầu quyền Internet cho chẩn đoán tùy chọn. Quyền này không dùng cho
+        quảng cáo, tài khoản, đồng bộ đám mây hay tải media. Bạn có thể thu hồi quyền media
+        trong Cài đặt Android bất cứ lúc nào. Nếu thu hồi, tính năng quét/dọn sẽ không hoạt động.
       </p>
 
-      <h2>7. Lưu trữ và xóa dữ liệu</h2>
+      <h2>8. Lưu trữ và xóa dữ liệu</h2>
       <p>
-        Chúng tôi không lưu dữ liệu trên máy chủ. Cài đặt cục bộ tồn tại cho đến khi bạn xóa
-        dữ liệu ứng dụng hoặc gỡ cài đặt. Xem <a href="data-deletion.html">trang Xóa dữ liệu</a>.
+        Chúng tôi không lưu dữ liệu media trên máy chủ. Cài đặt cục bộ tồn tại cho đến khi bạn xóa
+        dữ liệu ứng dụng hoặc gỡ cài đặt. Nếu bật chẩn đoán, Firebase lưu sự kiện Analytics
+        2 tháng và báo cáo crash 90 ngày. Xem <a href="data-deletion.html">trang Xóa dữ liệu</a>.
       </p>
       <ul>
         <li>Xóa cài đặt: Cài đặt Android → Ứng dụng → CleanAI → Bộ nhớ &amp; bộ nhớ đệm → Xóa dữ liệu, hoặc gỡ cài đặt.</li>
@@ -150,34 +183,38 @@
         <li>Khôi phục ảnh trên Android 11+: mở thùng rác của thư viện trong 30 ngày. Android cũ hơn có thể không khôi phục được.</li>
       </ul>
 
-      <h2>8. Bảo mật</h2>
+      <h2>9. Bảo mật</h2>
       <p>
-        CleanAI xử lý media trên thiết bị và không truyền qua mạng. Tuy nhiên, không thiết bị
-        hay phương thức lưu trữ nào an toàn tuyệt đối. Bạn chịu trách nhiệm bảo vệ thiết bị,
+        CleanAI xử lý media trên thiết bị và không truyền dữ liệu media qua mạng. Chẩn đoán
+        tùy chọn được gửi qua HTTPS tới Google Firebase. Tuy nhiên, không thiết bị, phương thức
+        lưu trữ hay đường truyền nào an toàn tuyệt đối. Bạn chịu trách nhiệm bảo vệ thiết bị,
         khóa màn hình, bản sao lưu và tài khoản của mình.
       </p>
 
-      <h2>9. Trẻ em</h2>
+      <h2>10. Trẻ em</h2>
       <p>
         CleanAI không hướng tới trẻ dưới 13 tuổi (hoặc dưới 16 tuổi tại EEA). Chúng tôi không
         cố ý thu thập thông tin cá nhân của trẻ. Nếu bạn cho rằng trẻ đã dùng ứng dụng, hãy liên hệ;
         vì không có tài khoản hay máy chủ media, không có hồ sơ trẻ em trên máy chủ để xóa.
       </p>
 
-      <h2>10. Chuyển dữ liệu quốc tế</h2>
+      <h2>11. Chuyển dữ liệu quốc tế</h2>
       <p>
         Chúng tôi không chuyển ảnh hay cài đặt ra nước ngoài vì chúng ở trên thiết bị.
+        Nếu bạn bật chẩn đoán, Google có thể xử lý dữ liệu chẩn đoán giới hạn tại Hoa Kỳ và
+        các quốc gia khác nơi Google vận hành, theo điều khoản bảo vệ dữ liệu tiêu chuẩn của Google.
         Nếu bạn gửi email hỗ trợ, nhà cung cấp email có thể xử lý thư ở quốc gia họ vận hành.
       </p>
 
-      <h2>11. Quyền của bạn</h2>
+      <h2>12. Quyền của bạn</h2>
       <p>
         Tùy nơi cư trú, bạn có thể có quyền theo GDPR, UK GDPR, CCPA/CPRA hoặc Nghị định
-        13/2023/NĐ-CP của Việt Nam. Vì CleanAI không thu thập dữ liệu cá nhân trên máy chủ,
-        thường không có hồ sơ máy chủ để truy cập/sửa/xóa. Bạn có thể:
+        13/2023/NĐ-CP của Việt Nam. CleanAI không thu thập dữ liệu cá nhân trên máy chủ cho
+        các tính năng chính; chẩn đoán tùy chọn chỉ gồm hoạt động ứng dụng và dữ liệu crash. Bạn có thể:
       </p>
       <ul>
         <li>xem và thu hồi quyền media trong Cài đặt Android;</li>
+        <li>bật/tắt chẩn đoán trong Hồ sơ → Dữ liệu chẩn đoán và yêu cầu xóa chẩn đoán đã thu thập;</li>
         <li>xóa dữ liệu ứng dụng hoặc gỡ cài đặt;</li>
         <li>quản lý file trong thư viện và thùng rác;</li>
         <li>gửi email cho chúng tôi nếu có câu hỏi.</li>
@@ -187,20 +224,20 @@
         cần thiết cho hỗ trợ/nghĩa vụ pháp lý. Chúng tôi không bán thông tin cá nhân.
       </p>
 
-      <h2>12. Liên kết/dịch vụ bên thứ ba</h2>
+      <h2>13. Liên kết/dịch vụ bên thứ ba</h2>
       <p>
         Ứng dụng có thể mở Google Play, thư viện ảnh hoặc trình phát video hệ thống.
         Các dịch vụ đó có chính sách riêng; CleanAI không chịu trách nhiệm về thực tiễn của họ.
       </p>
 
-      <h2>13. Thay đổi chính sách</h2>
+      <h2>14. Thay đổi chính sách</h2>
       <p>
         Chúng tôi có thể cập nhật chính sách khi tính năng thay đổi, ví dụ bật mua Pro hoặc thêm
         tính năng dữ liệu mới. Ngày hiệu lực sẽ được cập nhật và, khi cần, chúng tôi sẽ thông báo
         trong ứng dụng hoặc trên Play Store. Tiếp tục dùng sau cập nhật nghĩa là bạn chấp nhận chính sách mới.
       </p>
 
-      <h2>14. Liên hệ</h2>
+      <h2>15. Liên hệ</h2>
       <div class="contact-box">
         <div>
           <strong>CleanAI Privacy</strong>

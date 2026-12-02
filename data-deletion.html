@@ -29,15 +29,18 @@
       <h1>Data Deletion</h1>
       <p class="lede">
         CleanAI has no account system and no server that stores your photos, videos, or scan
-        results. Your media and app settings stay on your device. This page explains how to
-        remove local data and how to contact us about any information you sent by email.
+        results. Your media and app settings stay on your device. If you enabled optional
+        diagnostics, limited usage and crash data may be held by Firebase. This page explains
+        how to remove local data, stop diagnostics, and contact us about any information you
+        sent by email.
       </p>
 
       <div class="hero-card">
         <p>
           <strong>There is no server-side CleanAI profile to delete.</strong>
           We do not collect your photo library or maintain user accounts. Clearing the app’s
-          data or uninstalling it removes its local settings and scan state.
+          data or uninstalling it removes its local settings and scan state. Diagnostics are
+          optional; if you enabled them, see the Firebase section below.
         </p>
       </div>
 
@@ -68,6 +71,32 @@
         To remove it permanently sooner, open your gallery’s trash and choose “Empty trash”.
         On Android 10 and lower, deletion may be permanent; CleanAI has no backup copy.
       </p>
+
+      <h2>Diagnostics data (Firebase)</h2>
+      <p>
+        Diagnostics are off by default. If you enabled them in
+        <strong>Profile → Diagnostics</strong>, Firebase may have stored anonymous usage events
+        and crash logs. It never receives your photos, videos, file names or EXIF metadata.
+        To remove this data:
+      </p>
+      <ol>
+        <li>Turn off <strong>Profile → Diagnostics</strong> to stop new collection immediately.</li>
+        <li>Email us with the subject “Diagnostics deletion request” and the approximate date you enabled diagnostics, your device model, and app version.</li>
+      </ol>
+      <p>
+        Because CleanAI does not collect your name, email address, account, or Advertising ID,
+        we may not be able to identify a specific diagnostics record from your email alone. In
+        that case, Firebase deletes Analytics events after 2 months and crash reports after 90
+        days under our retention settings. We will confirm your request and explain what we can
+        delete.
+      </p>
+      <div class="contact-box">
+        <div>
+          <strong>Request deletion of diagnostics data</strong>
+          <span>Email nguyentuanvu260803@gmail.com with subject “Diagnostics deletion request”.</span>
+        </div>
+        <a class="button" href="mailto:nguyentuanvu260803@gmail.com?subject=Diagnostics%20deletion%20request">Request deletion</a>
+      </div>
 
       <h2>Information you sent us by email</h2>
       <p>

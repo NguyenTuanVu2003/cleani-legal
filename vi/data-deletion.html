@@ -29,8 +29,9 @@
       <h1>Xóa dữ liệu</h1>
       <p class="lede">
         CleanAI không có tài khoản và không có máy chủ lưu ảnh, video hay kết quả quét.
-        Media và cài đặt của bạn nằm trên thiết bị. Trang này hướng dẫn xóa dữ liệu cục bộ
-        và liên hệ nếu bạn đã gửi thông tin qua email.
+        Media và cài đặt của bạn nằm trên thiết bị. Nếu bạn bật chẩn đoán tùy chọn, Firebase
+        có thể lưu dữ liệu sử dụng và log lỗi giới hạn. Trang này hướng dẫn xóa dữ liệu cục bộ,
+        tắt chẩn đoán và liên hệ nếu bạn đã gửi thông tin qua email.
       </p>
 
       <div class="hero-card">
@@ -38,6 +39,7 @@
           <strong>Không có hồ sơ CleanAI trên máy chủ để xóa.</strong>
           Chúng tôi không thu thập thư viện ảnh và không có tài khoản người dùng.
           Xóa dữ liệu ứng dụng hoặc gỡ cài đặt sẽ xóa cài đặt và trạng thái quét trên máy.
+          Chẩn đoán là tùy chọn; nếu đã bật, xem mục Firebase bên dưới.
         </p>
       </div>
 
@@ -67,6 +69,30 @@
         Để xóa vĩnh viễn sớm hơn, mở thùng rác của ứng dụng thư viện và chọn “Làm rỗng thùng rác”.
         Trên Android 10 trở xuống, xóa có thể vĩnh viễn; CleanAI không giữ bản sao.
       </p>
+
+      <h2>Dữ liệu chẩn đoán (Firebase)</h2>
+      <p>
+        Chẩn đoán mặc định tắt. Nếu bạn đã bật trong <strong>Hồ sơ → Dữ liệu chẩn đoán</strong>,
+        Firebase có thể đã lưu sự kiện sử dụng ẩn danh và log lỗi. Firebase không bao giờ nhận
+        ảnh, video, tên file hay metadata EXIF. Để xóa dữ liệu này:
+      </p>
+      <ol>
+        <li>Tắt <strong>Hồ sơ → Dữ liệu chẩn đoán</strong> để dừng thu thập ngay.</li>
+        <li>Gửi email với tiêu đề “Yêu cầu xóa chẩn đoán”, kèm ngày bạn bật chẩn đoán, model thiết bị và phiên bản ứng dụng.</li>
+      </ol>
+      <p>
+        Vì CleanAI không thu thập họ tên, email, tài khoản hay Advertising ID, chúng tôi có thể
+        không xác định được bản ghi chẩn đoán cụ thể chỉ từ email của bạn. Khi đó, Firebase tự xóa
+        sự kiện Analytics sau 2 tháng và báo cáo crash sau 90 ngày theo thiết lập lưu trữ của chúng tôi.
+        Chúng tôi sẽ xác nhận yêu cầu và giải thích những gì có thể xóa.
+      </p>
+      <div class="contact-box">
+        <div>
+          <strong>Yêu cầu xóa dữ liệu chẩn đoán</strong>
+          <span>Email nguyentuanvu260803@gmail.com với tiêu đề “Yêu cầu xóa chẩn đoán”.</span>
+        </div>
+        <a class="button" href="mailto:nguyentuanvu260803@gmail.com?subject=Y%C3%AAu%20c%E1%BA%A7u%20x%C3%B3a%20ch%E1%BA%A9n%20%C4%91o%C3%A1n">Gửi yêu cầu</a>
+      </div>
 
       <h2>Thông tin bạn đã gửi qua email</h2>
       <p>

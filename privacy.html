@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Privacy Policy — CleanAI</title>
-  <meta name="description" content="CleanAI Privacy Policy: offline photo and video cleanup, no account, no uploads, no ads, no analytics.">
+  <meta name="description" content="CleanAI Privacy Policy: offline-first photo and video cleanup, no account, no uploads, no ads, and optional diagnostics you control.">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/styles.css">
 </head>
@@ -35,14 +35,17 @@
         CleanAI: Phone Storage Cleaner is built to work on your device. We do not operate
         a server for your media, we do not require an account, and we do not collect,
         upload, sell, or share your photos, videos, file names, or personal information.
+        Diagnostics are optional and off by default; Section 6 explains exactly what
+        changes if you turn them on.
       </p>
 
       <div class="hero-card">
         <p>
           <strong>The short version:</strong> your photos and videos never leave your phone.
-          The current Android build has no Internet permission, no advertising SDK, no
-          analytics SDK, and no cloud backup. Cleanup is performed locally and you confirm
-          every deletion.
+          There are no ads, no account, and no cloud backup. Diagnostics are off by
+          default; if you turn them on, the App sends anonymous usage events and crash
+          logs to Firebase — never your photos, videos, or file names. Cleanup is performed
+          locally and you confirm every deletion.
         </p>
       </div>
 
@@ -62,7 +65,7 @@
         <li>your name, email address, phone number, or account information (the App has no account system);</li>
         <li>your photos, videos, thumbnails, file names, EXIF metadata, or file contents;</li>
         <li>your location, contacts, calendar, microphone, camera, or health data;</li>
-        <li>advertising identifiers, device fingerprints, analytics events, or crash logs;</li>
+        <li>advertising identifiers or device fingerprints; analytics events and crash logs are optional and described in Section 6;</li>
         <li>payment card details. The current version does not enable purchases.</li>
       </ul>
 
@@ -120,15 +123,44 @@
       <h2>5. Sharing and third parties</h2>
       <p>
         We do not sell, rent, trade, or share your photos, videos, or personal information.
-        The App does not include third-party advertising, analytics, or crash-reporting SDKs.
+        The App has no advertising SDK. If you enable Diagnostics, Google Firebase processes
+        limited usage and crash data on our behalf as described in Section 6.
       </p>
       <ul>
         <li><strong>Google Play</strong> distributes the App and, if enabled, processes Pro purchases under Google’s terms and privacy policy.</li>
+        <li><strong>Google Firebase</strong> (Analytics and Crashlytics) processes optional diagnostics only after you enable them, under Google’s Firebase privacy terms.</li>
         <li><strong>Android / Google Photos / your gallery app</strong> may store compressed copies and the system trash. Those services are controlled by you and Google or your device manufacturer.</li>
         <li><strong>Your email provider</strong> processes messages you send to our support address.</li>
       </ul>
 
-      <h2>6. Permissions we request</h2>
+      <h2>6. Optional diagnostics (Firebase)</h2>
+      <p>
+        Diagnostics are <strong>off by default</strong>. You can turn them on or off at any
+        time in <strong>Profile → Diagnostics</strong>. If enabled, CleanAI uses Google
+        Firebase Analytics and Firebase Crashlytics to collect:
+      </p>
+      <ul>
+        <li>app usage events, such as scans started and completed, duplicate groups found, compression level and media type, estimated and actual megabytes saved, screens viewed, language changes, and feature taps;</li>
+        <li>crash logs and stack traces, app version, device model, operating system version, and a randomly generated Firebase installation ID;</li>
+        <li>coarse country or region derived from the network connection.</li>
+      </ul>
+      <p>
+        We do not send your photos, videos, thumbnails, file names, EXIF metadata, or the
+        contents of your gallery. Event parameters are limited to counts, sizes, durations,
+        media type, and compression level. We do not use diagnostics for advertising,
+        profiling, or training AI models.
+      </p>
+      <p>
+        Firebase is provided by Google. Diagnostic data is transmitted over HTTPS to Google
+        servers and processed under
+        <a href="https://firebase.google.com/support/privacy" rel="noopener">Google’s Firebase privacy terms</a>.
+        Analytics events are retained for 2 months and crash reports for 90 days. Turning
+        diagnostics off stops collection immediately. To request deletion of diagnostics
+        already collected, email us using the contact in Section 15; the App continues to
+        work fully without diagnostics.
+      </p>
+
+      <h2>7. Permissions we request</h2>
       <table>
         <thead><tr><th>Permission</th><th>Why</th></tr></thead>
         <tbody>
@@ -138,20 +170,23 @@
           <tr><td><code>READ_EXTERNAL_STORAGE</code></td><td>Read media on Android 12 and lower.</td></tr>
           <tr><td><code>WRITE_EXTERNAL_STORAGE</code></td><td>Save compressed copies on Android 8–9 only.</td></tr>
           <tr><td><code>com.android.vending.BILLING</code></td><td>Enable Pro purchases in a future version; currently disabled.</td></tr>
+          <tr><td><code>INTERNET</code></td><td>Send optional diagnostics to Firebase when you enable them; never used to upload media.</td></tr>
         </tbody>
       </table>
       <p>
-        The current build does not request the Internet permission. You can revoke media
-        permissions at any time in Android Settings. If you revoke permission, scanning and
-        cleanup will stop working until permission is granted again.
+        The App requests Internet access only for optional diagnostics. It is not used for
+        ads, accounts, cloud sync, or media uploads. You can revoke media permissions at any
+        time in Android Settings. If you revoke permission, scanning and cleanup will stop
+        working until permission is granted again.
       </p>
 
-      <h2>7. Retention and deletion</h2>
+      <h2>8. Retention and deletion</h2>
       <p>
-        We do not retain server-side records because we do not operate a server for user
-        media or accounts. Local App settings remain on your device until you clear them or
-        uninstall the App. See our <a href="data-deletion.html">Data Deletion page</a> for
-        step-by-step instructions.
+        We do not retain server-side records for your media because we do not operate a
+        server for user media or accounts. Local App settings remain on your device until
+        you clear them or uninstall the App. If you enable diagnostics, Firebase retains
+        Analytics events for 2 months and crash reports for 90 days. See our
+        <a href="data-deletion.html">Data Deletion page</a> for step-by-step instructions.
       </p>
       <ul>
         <li>To clear local settings: Android Settings → Apps → CleanAI → Storage &amp; cache → Clear data, or uninstall the App.</li>
@@ -159,14 +194,15 @@
         <li>To recover a deleted photo on Android 11+: open your gallery’s trash within 30 days. On older Android versions, deletion may be permanent.</li>
       </ul>
 
-      <h2>8. Security</h2>
+      <h2>9. Security</h2>
       <p>
-        CleanAI processes media on your device and does not transmit it over a network.
-        However, no device or storage method is completely secure. You are responsible for
-        keeping your device, screen lock, backups, and accounts secure.
+        CleanAI processes media on your device and never transmits it. Optional diagnostics
+        are sent over HTTPS to Google Firebase. However, no device, storage method, or
+        network transmission is completely secure. You are responsible for keeping your
+        device, screen lock, backups, and accounts secure.
       </p>
 
-      <h2>9. Children</h2>
+      <h2>10. Children</h2>
       <p>
         CleanAI is not directed to children under 13 (or under 16 in the European Economic
         Area). We do not knowingly collect personal information from children. If you believe
@@ -174,22 +210,25 @@
         operate accounts or media servers, there is no server-side child profile to delete.
       </p>
 
-      <h2>10. International transfers</h2>
+      <h2>11. International transfers</h2>
       <p>
         We do not transfer your media or App settings internationally because they remain on
-        your device. If you email support, your message may be processed by your email
-        provider and ours in the country where those services operate.
+        your device. If you enable diagnostics, Google may process the limited diagnostic
+        data in the United States and other countries where Google operates, under Google’s
+        standard data protection terms. If you email support, your message may be processed
+        by your email provider and ours in the country where those services operate.
       </p>
 
-      <h2>11. Your privacy rights</h2>
+      <h2>12. Your privacy rights</h2>
       <p>
         Depending on where you live, you may have rights under laws such as the GDPR, UK
-        GDPR, CCPA/CPRA, or Vietnam’s Decree 13/2023/NĐ-CP. Because CleanAI does not collect
-        personal data on a server, there is usually no server record to access, correct, or
-        delete. You can:
+        GDPR, CCPA/CPRA, or Vietnam’s Decree 13/2023/NĐ-CP. CleanAI does not collect personal
+        data on a server for its core features; optional diagnostics are limited to app
+        activity and crash data. You can:
       </p>
       <ul>
         <li>review and revoke media permissions in Android Settings;</li>
+        <li>turn diagnostics on or off in Profile → Diagnostics, and ask us to delete previously collected diagnostics;</li>
         <li>clear local App data or uninstall the App;</li>
         <li>manage files in your gallery and the system trash;</li>
         <li>email us with a privacy question or request.</li>
@@ -200,14 +239,14 @@
         information.
       </p>
 
-      <h2>12. Third-party links and services</h2>
+      <h2>13. Third-party links and services</h2>
       <p>
         The App may open Google Play, your gallery, or the system video player when you tap
         a related action. Those services have their own privacy policies. CleanAI is not
         responsible for their practices.
       </p>
 
-      <h2>13. Changes to this policy</h2>
+      <h2>14. Changes to this policy</h2>
       <p>
         We may update this Privacy Policy if the App’s features change, for example if we
         enable Pro purchases or add a new data feature. We will update the effective date
@@ -215,7 +254,7 @@
         Continued use after an update means you accept the revised policy.
       </p>
 
-      <h2>14. Contact</h2>
+      <h2>15. Contact</h2>
       <div class="contact-box">
         <div>
           <strong>CleanAI Privacy</strong>
