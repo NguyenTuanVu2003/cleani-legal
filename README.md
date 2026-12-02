@@ -22,7 +22,8 @@ This folder contains the public Privacy Policy, Terms of Use, Support and Data D
 | Support | `support.html` | `vi/support.html` |
 | Data Deletion | `data-deletion.html` | `vi/data-deletion.html` |
 
-The site is static: no cookies, no analytics, no external fonts, no JavaScript.
+The site is static: no cookies, no analytics, no external fonts, no JavaScript. The
+Android app has optional Firebase diagnostics; the website itself does not.
 
 ## Before publishing
 
@@ -30,7 +31,7 @@ The site is static: no cookies, no analytics, no external fonts, no JavaScript.
 2. **Replace `YOUR-DOMAIN`** in `sitemap.xml` and `robots.txt` with the final public domain.
 3. Update the effective date only if you materially change the policies.
 4. Confirm the legal entity/developer name used on Play Console matches “CleanAI”.
-5. Re-read the policy if you enable Pro, ads, analytics, crash reporting, accounts, or cloud features. The current policies describe an offline app with no ad/analytics SDKs.
+5. Re-read the policy if you enable Pro, ads, accounts, cloud features, or change what Diagnostics collects. The current policies describe an offline-first app with optional Firebase diagnostics (off by default) and no advertising SDK.
 
 ## Deploy to GitHub Pages
 
@@ -65,20 +66,22 @@ Use the final, stable HTTPS URL. Do not use localhost or a temporary tunnel.
 The current app:
 
 - has no account system;
-- does not collect or share photos/videos;
-- does not upload media;
-- has no advertising, analytics or crash-reporting SDK;
-- requests media read permission and (on Android 8–9 only) legacy write permission;
+- processes photos/videos on-device and never uploads media;
+- has no advertising SDK;
+- includes Firebase Analytics + Crashlytics, but **Diagnostics is off by default**; only after opt-in does it send anonymous usage events and crash logs (never photos, file names, or EXIF);
+- requests media read permission, legacy write permission on Android 8–9 only, and INTERNET only for optional diagnostics;
 - Pro/Billing is currently disabled; the manifest still includes the BILLING permission for a future release.
 
 Suggested Data safety answers for the current free build:
 
-- Data collected: **None**
-- Data shared: **None**
-- Data processed ephemerally: media is processed on-device (the App does not receive it on a server)
-- Data deletion: users can clear app data/uninstall; see `data-deletion.html`
+- Data collected: **App activity → Other actions**, **App info & performance → Crash logs**, **App info & performance → Diagnostics**, **Device or other IDs**, **Approximate location** (country/region only). All are **optional** and apply only when the user enables Diagnostics.
+- Data shared: **None** (Google Firebase processes data as a service provider under its data processing terms).
+- Data encrypted in transit: **Yes**.
+- Photos/videos/files, contacts, microphone, camera: **Not collected**.
+- Data processed ephemerally: media is processed on-device (the App does not receive it on a server).
+- Data deletion: users can clear app data/uninstall or request diagnostics deletion; see `data-deletion.html`.
 
-If you enable Pro, ads, analytics, accounts or a backend, update the Privacy Policy and the Data safety form before shipping.
+If you enable Pro, ads, accounts, a backend, or change the diagnostics provider, update the Privacy Policy and the Data safety form before shipping.
 
 ## Preview locally
 
